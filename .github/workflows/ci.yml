@@ -128,3 +128,27 @@ jobs:
                         f"{s.get('skipped')} |")
           PY
           } >> "$GITHUB_STEP_SUMMARY"
+
+  rilis:
+    needs: image
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Buat GitHub Release otomatis
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          GAMBAR: docker.io/${{ vars.DOCKERHUB_USERNAME }}/sentra
+        run: |
+          VERSI="${TAG#v}"
+          gh release create "$TAG" \
+            --title "Sentra $TAG" \
+            --generate-notes \
+            --notes "Image container: \`$GAMBAR:$VERSI\`"
