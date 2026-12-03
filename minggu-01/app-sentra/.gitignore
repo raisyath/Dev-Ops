@@ -7,3 +7,4 @@ __pycache__/
 app.log
 ringkasan-log.txt
 .env
+laporan-test.xml
